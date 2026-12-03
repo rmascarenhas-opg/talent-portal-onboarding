@@ -1,0 +1,286 @@
+/* Component sizing follows the space inside the portal's existing columns.
+   Load after proposal.css, returning-dashboard.css, and portal-foundation.css.
+   Navigation, page columns, and the accepted profile card belong to the foundation. */
+#onboarding { container: onboarding / inline-size; }
+#onboarding, #returning-dashboard { scroll-margin-top: 76px; }
+.explorer { container: preview-controls / inline-size; }
+.returning-dashboard { container: returning / inline-size; }
+
+/* Equal cells keep every circle above its label, including both end steps. */
+.steps.desktop-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding: 0;
+  margin: 24px 0;
+  min-height: 76px;
+}
+.steps li,
+.steps li:last-child { display: block; min-width: 0; }
+.steps li::after {
+  top: 11px;
+  left: calc(50% + 12px);
+  width: calc(100% - 24px);
+}
+.steps .step-marker,
+.steps li:last-child .step-marker {
+  width: 100%;
+  transform: none;
+  gap: 8px;
+}
+.steps .step-label {
+  max-width: 112px;
+  min-height: 34px;
+  padding: 0 3px;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.step-circle {
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+.step-circle svg { width: 16px; height: 16px; margin: 0; }
+.mobile-steps { display: none; }
+.mobile-steps summary { overflow-wrap: anywhere; }
+.mobile-step-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+.mobile-step-row .mobile-state { margin-left: 0; }
+
+/* Task-only stages need no reserved banner space below their stepper. */
+#onboarding.task-only .steps.desktop-steps { min-height: 0; margin-bottom: 16px; }
+#onboarding.task-only .steps .step-label { min-height: 0; }
+#onboarding.task-only > .mobile-steps { margin-bottom: 16px; }
+#onboarding.task-only > .task-group { margin-top: 16px; }
+
+/* The message keeps a readable measure. The CTA stays on its right when it
+   fits, then wraps below without relying on the browser viewport width. */
+.action-card { min-width: 0; }
+.action-card.has-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+}
+.has-actions > .action-copy {
+  order: 0;
+  flex: 1 1 19rem;
+  min-width: min(100%, 19rem);
+}
+.action-copy h3,
+.banner-only .action-copy h2 {
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.action-copy p { font-size: 14px; line-height: 1.5; }
+.action-copy,
+.action-copy p,
+.review-note,
+.notice { overflow-wrap: anywhere; }
+.has-actions > .action-buttons {
+  order: 1;
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  gap: 8px;
+  align-items: stretch;
+}
+.has-actions > .action-buttons > :is(button, a) {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.has-actions > .review-note,
+.has-actions > .notice,
+.has-actions > .receipt {
+  order: 2;
+  flex: 1 0 100%;
+  min-width: 0;
+  margin-top: 0;
+}
+.review-note h4 { font-size: 14px; }
+.review-note p { font-size: 14px; line-height: 1.5; }
+.status-badge { max-width: 100%; white-space: normal; }
+
+/* Labels and actions wrap as whole groups; neither can hide the other. */
+.section-heading { flex-wrap: wrap; gap: 6px 12px; }
+.section-heading > * { min-width: 0; overflow-wrap: anywhere; }
+.section-heading h3 { font-size: 16px; }
+.task-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.task-body { flex: 1 1 17rem; min-width: 0; }
+.task-title { font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.task-body p { font-size: 14px; overflow-wrap: anywhere; }
+.task-body p:empty { display: none; }
+.task-controls {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.task-controls .quiet {
+  min-height: 40px;
+  max-width: 100%;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.task-controls .quiet,
+.task-controls .quiet:hover,
+.task-controls .quiet:active { background: transparent; text-decoration: none; box-shadow: none; }
+
+/* Preview controls remain usable in both the full page and a comparison panel. */
+.explorer > summary > span,
+.controls > label { min-width: 0; }
+.controls {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+}
+.controls > label:last-child { grid-column: auto; }
+.controls select { min-width: 0; max-width: 100%; }
+.explorer-foot { flex-wrap: wrap; gap: 8px 16px; }
+.explorer-foot p { flex: 1 1 24rem; min-width: 0; }
+.explorer-foot button { max-width: 100%; min-height: 40px; white-space: normal; }
+.completion-timing { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.completion-timing label { flex: 0 1 180px; min-width: 0; }
+.completion-timing input { min-width: 0; max-width: 100%; min-height: 44px; }
+.completion-timing p { flex: 1 1 20rem; min-width: 0; margin: 0; }
+.toggle-list label { align-items: flex-start; }
+.toggle-list input { margin-top: 2px; }
+.preview-notice { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.preview-notice > div { flex: 1 1 18rem; min-width: 0; }
+.preview-notice button { max-width: 100%; white-space: normal; }
+
+/* Dialog height follows the visible viewport, with controls allowed to wrap. */
+dialog {
+  width: min(620px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(16px, 4vw, 28px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.dialog-top { align-items: flex-start; }
+.dialog-top .icon-button { flex: none; }
+dialog h2 { font-size: 22px; }
+dialog input,
+dialog select,
+dialog textarea { min-width: 0; max-width: 100%; font-size: 16px; }
+dialog textarea { resize: vertical; }
+.sample-box,
+.receipt { padding: clamp(12px, 3vw, 20px); }
+.sample-file { min-width: 0; padding: 12px; gap: 10px; }
+.sample-file > div { min-width: 0; }
+.choice { align-items: flex-start; }
+.choice input { margin-top: 2px; }
+.dialog-actions > * { min-width: 0; max-width: 100%; min-height: 44px; white-space: normal; }
+.toast { max-width: min(460px, calc(100vw - 32px)); overflow-wrap: anywhere; }
+
+/* Keep all seven calendar columns readable without scrolling the whole page. */
+.rd-columns { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.rd-equipment,
+.rd-availability,
+.rd-stat-card { min-width: 0; overflow-wrap: anywhere; }
+.rd-button { max-width: 100%; white-space: normal; }
+.rd-calendar-wrap { margin-inline: 0; }
+.rd-calendar { width: 100%; min-width: 0; }
+.rd-calendar th,
+.rd-calendar td { white-space: nowrap; }
+.rd-calendar .rd-calendar-today span { display: inline-grid; place-items: center; max-width: 100%; padding: 2px 6px; line-height: 1.4; min-height: 30px; }
+.rd-stat-card > div { min-width: 0; }
+.uat-resource { width: min(100%, 387px); }
+.uat-resource-body { overflow-wrap: anywhere; }
+.uat-text-link { min-height: 40px; max-width: 100%; }
+
+@container onboarding (max-width: 34rem) {
+  .steps.desktop-steps { display: none; }
+  .mobile-steps {
+    display: block;
+    margin: 18px 0;
+    border: 1px solid #dce4f1;
+    border-radius: 7px;
+    background: #fafbfe;
+  }
+  .mobile-steps summary { padding: 12px 14px; font-size: 14px; font-weight: 500; color: #244fc5; cursor: pointer; }
+  .mobile-step-list { list-style: none; margin: 0; padding: 4px 12px 12px; }
+  .mobile-step-row { min-height: 48px; padding: 10px 4px; font-size: 14px; text-align: left; color: #465972; }
+  .mobile-step-row .mobile-state { font-size: 12px; }
+  .mobile-step-list .current .mobile-step-row { color: #244fc5; font-weight: 500; }
+}
+@container onboarding (max-width: 25rem) {
+  .action-card { padding: 16px; }
+  .has-actions > .action-buttons { width: 100%; flex-basis: 100%; }
+  .has-actions > .action-buttons > :is(button, a) { width: 100%; min-height: 44px; }
+  .review-note { padding: 12px; }
+  .task-row { padding: 14px 12px; }
+  .task-controls { width: 100%; justify-content: flex-start; }
+  .task-controls .quiet { padding-left: 0; min-height: 44px; }
+  .section-heading > span { flex-basis: 100%; }
+}
+@container onboarding (max-width: 16rem) {
+  .mobile-step-row { grid-template-columns: 24px minmax(0, 1fr); gap: 4px 10px; }
+  .mobile-step-row .mobile-state { grid-column: 2; }
+}
+@container preview-controls (max-width: 60rem) {
+  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls > label:last-child { grid-column: 1 / -1; }
+}
+@container preview-controls (max-width: 34rem) {
+  .controls { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .controls > label:last-child { grid-column: auto; }
+  .controls select { font-size: 16px; }
+  .expand-label,
+  .sample-label { display: none; }
+}
+@container returning (max-width: 50rem) {
+  .rd-columns { grid-template-columns: minmax(0, 1fr); }
+  .rd-side:empty { display: none; }
+}
+@container returning (max-width: 36rem) {
+  .rd-equipment { padding: 24px 20px; }
+  .rd-equipment h2 { font-size: 24px; }
+  .rd-availability { padding: 24px 0; }
+  .rd-calendar { border-spacing: 4px 3px; }
+  .rd-calendar th,
+  .rd-calendar td { font-size: 13px; line-height: 44px; height: 44px; }
+  .rd-calendar .rd-calendar-today span { padding: 2px; }
+}
+@container returning (max-width: 22rem) {
+  .rd-calendar { border-spacing: 2px 3px; }
+  .rd-calendar th,
+  .rd-calendar td { font-size: 12px; }
+  .rd-stat-card { gap: 12px; padding: 16px; }
+  .rd-stat-icon { width: 52px; height: 52px; }
+}
+@media (max-width: 480px) {
+  .dialog-actions > * { flex: 1 1 100%; }
+  .toast { left: 16px; right: 16px; bottom: 16px; }
+}
+@media (max-width: 767px) {
+  #onboarding, #returning-dashboard { scroll-margin-top: 85px; }
+}

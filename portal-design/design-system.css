@@ -1,0 +1,327 @@
+/* Screen-based Talent Portal styling. See reference/figma-screen-style.json.
+   Existing role/scenario logic is retained; the selected welcome card replaces
+   the earlier profile-completion panel. */
+:root {
+  --orion-navy: #060721;
+  --orion-blue: #3f70fa;
+  --orion-link: var(--orion-navy);
+  --orion-surface: #f8fafb;
+  --orion-subtle: #f3f7f9;
+  --orion-line: #eaeff3;
+  --orion-text: #293544;
+  --orion-secondary: #465972;
+  --orion-info: #cceefb;
+  --orion-tag-ink: #375cae;
+  --orion-progress-muted: #d4dbe1;
+  --orion-progress-label: #111f31;
+  --orion-description: var(--orion-secondary);
+  --blue: var(--orion-blue);
+  --ink: var(--orion-navy);
+  --muted: var(--orion-secondary);
+  --border: var(--orion-line);
+  --green: var(--orion-blue);
+  --toolbar: 0px;
+  --preview-top-offset: 0px;
+  color: var(--orion-text);
+}
+
+/* Keep the existing portal shell geometry. The new styling is local
+   to the tracker and its preview controls. */
+.preview-tools { width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px var(--portal-gutter) 20px; }
+.preview-tools .preview-controls-panel { margin: 0; padding: 12px 16px; background: #fff; border: 1px solid var(--orion-line); border-radius: 8px; }
+.preview-controls-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+.preview-controls-heading h2 { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--orion-text); }
+.preview-controls-heading > span { font-size: 12px; color: var(--orion-secondary); }
+.preview-controls-heading > button { margin-left: auto; }
+.preview-tools .quiet { min-height: 36px; padding: 6px 8px; font-size: 12px; line-height: 20px; color: var(--orion-link); white-space: normal; }
+.preview-controls-panel .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.2fr) auto; align-items: end; gap: 10px 12px; }
+.preview-controls-panel .controls > label, .preview-controls-panel .completion-timing label { min-width: 0; font-size: 12px; font-weight: 500; color: var(--orion-secondary); }
+.preview-controls-panel select, .preview-controls-panel input { width: 100%; min-height: 36px; margin-top: 4px; padding: 6px 10px; border: 1px solid #dfe6ec; border-radius: 6px; color: var(--orion-text); background-color: #fff; font-size: 13px; line-height: 20px; }
+.preview-controls-panel select { padding-right: 34px; }
+.preview-controls-panel .completion-timing { margin-top: 12px; padding-top: 12px; border-color: var(--orion-line); gap: 8px 16px; }
+.preview-controls-panel .completion-timing p { font-size: 12px; color: var(--orion-secondary); }
+@container preview-controls (max-width: 48rem) {
+  .preview-controls-panel .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preview-controls-panel .controls > button { justify-self: end; }
+}
+@container preview-controls (max-width: 30rem) {
+  .preview-controls-heading > span { display: none; }
+  .preview-controls-panel .controls { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .preview-controls-panel .controls > button { justify-self: start; }
+  .preview-controls-panel select, .preview-controls-panel input { min-height: 44px; font-size: 16px; }
+  .preview-controls-panel .quiet { min-height: 44px; }
+}
+.welcome-row h1 { color: var(--orion-navy); }
+/* Welcome card from Talent Portal frame 5724:94413. Its source uses 60px
+   padding at 768px wide; use the tracker’s 30px inset in the narrower column. */
+.onboarding-welcome {
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 16px;
+  min-width: 0; margin: 0; padding: 30px;
+  background: var(--orion-surface); border: 0; border-radius: 0;
+}
+.onboarding-welcome h2 {
+  margin: 0; color: #000; font-size: 24px; font-weight: 500; line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.onboarding-welcome-copy { display: grid; gap: 16px; }
+.onboarding-welcome-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.onboarding-welcome-heading h2 { min-width: 0; }
+/* Preserve the original SVG's 103x89 canvas and the dashboard instance's
+   28.93x25 display size without modifying the exported artwork. */
+.welcome-illustration { display: block; flex: none; width: 28.932584px; height: 25px; }
+.welcome-illustration img { display: block; transform: scale(.2808988764); transform-origin: top left; }
+.onboarding-welcome p {
+  margin: 0; color: var(--orion-secondary); font-size: .875rem; font-weight: 400; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* Resources form a separate section below the full onboarding/welcome row. */
+main > .uat-resources { min-width: 0; margin-top: 24px; }
+main > .uat-resources h2 { margin-top: 0; }
+@media(min-width: 1200px) {
+  /* Keep each panel option's Work review baseline across stages. Narrower
+     columns can grow to fit the copy, rather than clipping a fixed height. */
+  .onboarding-welcome { min-height: 372px; }
+  .portal-grid:has(#onboarding[data-panel-background="blue"]) .onboarding-welcome { min-height: 334px; }
+  .portal-grid:has(#onboarding[data-panel-background$="-icons"]) .onboarding-welcome { min-height: 332px; }
+}
+@media(max-width: 767px) {
+  .onboarding-welcome { padding: 24px 20px; }
+  .onboarding-welcome h2 { font-size: 22px; }
+}
+@media(max-width: 360px) {
+  .onboarding-welcome { padding: 20px 16px; }
+}
+/* Preview utilities share the same screen palette, including reset feedback. */
+.toast { background: var(--orion-text); color: #fff; }
+.preview-notice, .comparison-note, .receipt, .sample-box {
+  background: var(--orion-surface); border: 1px solid var(--orion-line);
+  border-radius: 6px; color: var(--orion-secondary);
+}
+.receipt strong { color: var(--orion-navy); }
+.demo-note { background: var(--orion-subtle); color: var(--orion-secondary) !important; }
+.notice { background: var(--orion-surface); color: var(--orion-secondary); border: 1px solid var(--orion-line); border-radius: 4px; }
+dialog { border-color: var(--orion-line); color: var(--orion-navy); border-radius: 8px; }
+dialog .primary, dialog .primary:hover { background: var(--orion-blue); border-color: var(--orion-blue); }
+dialog .secondary { background: var(--orion-subtle); border-color: var(--orion-line); color: var(--orion-link); }
+dialog .primary, dialog .secondary { border-radius: 35px; font-size: 13px; min-height: 40px; }
+.design-list li strong { color: var(--orion-navy); }
+.sample-file svg { color: var(--orion-blue); }
+:is(button,a,select,input,textarea,summary):focus-visible { outline-color: var(--orion-blue); }
+.portal-check { display: inline-grid; place-items: center; flex: 0 0 auto; }
+.portal-check::before {
+  content: ''; display: block; width: 14px; height: 14px; background: currentColor;
+  mask: url('figma-check.svg') center / contain no-repeat;
+  -webkit-mask: url('figma-check.svg') center / contain no-repeat;
+}
+
+#onboarding.card {
+  background: var(--orion-surface);
+  border: 0;
+  border-radius: 0;
+  padding: 30px;
+  box-shadow: none;
+}
+#onboarding .tracker-heading h2 {
+  color: var(--orion-navy); font-size: 24px; font-weight: 500; line-height: 1.3;
+}
+#onboarding:is([data-panel-background="blue"], [data-panel-background="blue-icons"]) { --onboarding-panel-background: var(--orion-info); }
+#onboarding .tracker-heading { align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
+#onboarding .tracker-heading p { margin: 0 0 0 auto; max-width: 100%; text-align: right; font-size: 14px; line-height: 1.6; color: var(--orion-secondary); }
+#onboarding .tracker-heading strong { font-weight: 500; color: var(--orion-navy); }
+
+/* User-selected Profile Onboarding stepper: 1150:45418 in 103:1442.
+   Disabled state: 1150:44324 in the immediately preceding frame 103:1154.
+   Preserve the source SVGs at their intrinsic sizes; ordinal text is dynamic
+   because the approved onboarding tracks contain different numbers of steps. */
+#onboarding .steps.desktop-steps { margin: 24px 0; min-height: 0; }
+#onboarding.task-only .steps.desktop-steps { margin-bottom: 24px; }
+#onboarding .steps .step-marker { gap: 9px; color: var(--orion-progress-label); }
+#onboarding .step-circle {
+  width: 25.0759px; height: 25.0759px; border: 0; border-radius: 0;
+  display: grid; grid-template: 1fr / 1fr; place-items: center;
+  background: transparent; color: var(--orion-progress-muted); box-shadow: none;
+  font-size: 11px; line-height: 1; font-weight: 400;
+}
+#onboarding .step-circle > * { grid-area: 1 / 1; }
+#onboarding .step-disc, #onboarding .step-check { display: block; max-width: none; }
+#onboarding .step-number { position: relative; }
+#onboarding .steps li::after {
+  top: 12.538px; left: calc(50% + 24.5px); width: calc(100% - 49px); height: 1px;
+  background: url('step-connector-disabled.svg') center / auto 1px repeat-x;
+}
+#onboarding .steps li.done::after { background-image: url('step-connector.svg'); }
+#onboarding .done .step-circle { background: transparent; border: 0; color: #fff; }
+#onboarding .current .step-circle { border: 0; color: var(--orion-blue); background: transparent; box-shadow: none; }
+#onboarding .current .step-circle::before { content: none; }
+#onboarding .step-label { font-size: 13px; line-height: 16px; letter-spacing: -.26px; font-weight: 400; color: var(--orion-progress-label); }
+#onboarding .steps .step-label { min-height: 32px; padding: 0 2px; }
+#onboarding .upcoming .step-label { color: var(--orion-description); font-weight: 400; }
+#onboarding .current .step-label { font-weight: 600; color: var(--orion-progress-label); }
+#onboarding.task-only .steps .step-label { min-height: 0; }
+#onboarding .step-marker:hover { text-decoration: none; }
+
+#onboarding .section-heading { margin-bottom: 12px; align-items: center; }
+#onboarding .section-heading h3 { font-size: 18px; line-height: 24px; font-weight: 500; color: var(--orion-navy); gap: 10px; }
+#onboarding .section-heading > span { font-size: 13px; line-height: 20px; color: var(--orion-secondary); }
+#onboarding.task-only > .task-group { margin-top: 24px; }
+#onboarding .task-list { border: 1px solid var(--orion-line); border-radius: 6px; background: #fff; }
+#onboarding .task-row { padding: 20px; gap: 8px 20px; border-color: var(--orion-line); }
+#onboarding .task-body { flex-basis: 16rem; }
+#onboarding .task-title { font-size: 16px; line-height: 24px; font-weight: 500; color: var(--orion-navy); gap: 8px 10px; flex-wrap: wrap; }
+#onboarding .task-name { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+#onboarding .task-name > .portal-check { color: var(--orion-blue); }
+#onboarding .task-body p { margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--orion-secondary); }
+#onboarding .task-row.complete .task-title { font-weight: 400; color: var(--orion-text); }
+#onboarding .task-row:has(button:disabled) { background: var(--orion-surface); }
+#onboarding .task-row:has(button:disabled) .task-title { color: var(--orion-secondary); font-weight: 400; }
+#onboarding .task-controls .quiet,
+#onboarding .task-controls .quiet:hover,
+#onboarding .task-controls .quiet:active {
+  color: var(--orion-link); font-size: 13px; font-weight: 600; line-height: 1.6;
+  padding: 8px 0; background: transparent; box-shadow: none; text-decoration: none;
+}
+#onboarding .task-controls .quiet:disabled,
+#onboarding .task-controls .quiet:disabled:hover { color: #8d9baf; opacity: 1; cursor: not-allowed; }
+
+/* Image-update actions belong to the title row, above the requested changes. */
+#onboarding[data-stage="portfolio"] .task-row.image-update { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 20px; }
+#onboarding[data-stage="portfolio"] .image-update > .task-body { display: contents; }
+#onboarding[data-stage="portfolio"] .image-update .task-title { grid-column: 1; grid-row: 1; padding-block: 8px; }
+#onboarding[data-stage="portfolio"] .image-update > .task-controls { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; justify-content: flex-end; width: auto; }
+#onboarding[data-stage="portfolio"] .image-update > .task-controls .quiet { display: inline-flex; align-items: center; min-height: 40px; }
+#onboarding[data-stage="portfolio"] .image-update .task-body > p { grid-column: 1 / -1; grid-row: 2; margin: 0; max-width: none; }
+#onboarding[data-stage="portfolio"] .image-update .review-note { grid-column: 1 / -1; grid-row: 3; margin-top: 12px; }
+@container onboarding (max-width: 25rem) {
+  #onboarding[data-stage="portfolio"] .task-row.image-update { column-gap: 12px; }
+  #onboarding[data-stage="portfolio"] .image-update .task-title { display: contents; }
+  #onboarding[data-stage="portfolio"] .image-update .task-name { grid-column: 1; grid-row: 1; padding-block: 10px; }
+  #onboarding[data-stage="portfolio"] .image-update .task-title > .status-badge { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  #onboarding[data-stage="portfolio"] .image-update > .task-controls .quiet { min-height: 44px; }
+  #onboarding[data-stage="portfolio"] .image-update .task-body > p { grid-row: 3; }
+  #onboarding[data-stage="portfolio"] .image-update .review-note { grid-row: 4; }
+}
+
+/* User-selected Card tag (57:4739 within design-system frame 16:436).
+   The existing darker portal blue keeps tag text readable on light blue. */
+.uat-resource > span { color: var(--orion-tag-ink); }
+#onboarding .status-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 1px 8px; border: 0; border-radius: 4px;
+  font-size: 14px; line-height: 1.6; font-weight: 500; letter-spacing: 0;
+  color: var(--orion-tag-ink); background: var(--orion-info);
+}
+
+#onboarding .action-card { padding: 24px; border: 1px solid var(--orion-line); border-radius: 6px; background: var(--onboarding-panel-background, #fff); }
+#onboarding .action-copy h3, #onboarding .action-copy h2 { color: var(--orion-navy); font-size: 20px; font-weight: 500; line-height: 1.3; margin: 12px 0 8px; }
+#onboarding .action-copy h3:first-child, #onboarding .action-copy h2:first-child { margin-top: 0; }
+/* Blue and illustrated banners communicate their state without a tag.
+   Task-list tags are independent of this banner treatment. */
+#onboarding:is([data-panel-background="blue"], [data-panel-background$="-icons"]) .action-copy > .status-badge { display: none; }
+#onboarding:is([data-panel-background="blue"], [data-panel-background$="-icons"]) .action-copy > :is(h2, h3) { margin-top: 0; }
+#onboarding .banner-title-icon { display: none; }
+#onboarding[data-panel-background$="-icons"] .banner-title { display: block; position: relative; min-height: 28px; margin-bottom: 4px; }
+#onboarding[data-panel-background$="-icons"] .banner-title-icon { display: grid; place-items: center; position: absolute; left: -60px; top: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--orion-surface); }
+#onboarding .banner-title-art { display: block; position: relative; }
+#onboarding .banner-title-art img { position: absolute; top: 0; left: 0; display: block; max-width: none; transform-origin: top left; }
+#onboarding .banner-title > span:last-child { min-width: 0; }
+#onboarding .action-copy p { color: var(--orion-secondary); font-size: 14px; font-weight: 400; line-height: 1.6; }
+#onboarding .banner-description-illustrated { display: none; }
+#onboarding[data-panel-background$="-icons"] .banner-description-standard { display: none; }
+#onboarding[data-panel-background$="-icons"] .banner-description-illustrated { display: inline; }
+#onboarding .has-actions > .action-copy { flex-basis: 18rem; min-width: min(100%, 18rem); }
+/* Interview, Media review and Complete follow the portal's text-then-CTA
+   layout. Normal block flow also keeps reviewer notes before the action
+   and Media review guidance below it without flex sizing adding height. */
+#onboarding .action-card.actions-below.has-actions { display: block; }
+#onboarding .actions-below.has-actions > .action-buttons { margin-top: 16px; align-items: flex-start; }
+#onboarding .actions-below.has-actions > .notice { margin-top: 16px; }
+/* Reserve room for the larger icon backing while keeping copy aligned.
+   Actions sit on the right when the onboarding column has enough room. */
+#onboarding[data-panel-background$="-icons"] .action-card,
+#onboarding[data-panel-background$="-icons"] .action-card.has-actions { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; align-items: start; }
+#onboarding[data-panel-background$="-icons"] .action-card > * { grid-column: 2; grid-row: auto; order: 0; min-width: 0; }
+#onboarding[data-panel-background$="-icons"] .action-card > :is(.action-buttons, .review-note, .notice) { margin-top: 16px; }
+#onboarding[data-panel-background$="-icons"] .action-card > .action-buttons { justify-self: start; align-items: flex-start; }
+@container onboarding (min-width: 38rem) {
+  #onboarding[data-panel-background$="-icons"] .action-card.has-actions { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  #onboarding[data-panel-background$="-icons"] .has-actions > .action-copy { grid-column: 2; grid-row: 1; align-self: center; }
+  #onboarding[data-panel-background$="-icons"] .has-actions > .action-buttons { grid-column: 3; grid-row: 1; justify-self: end; align-self: center; align-items: stretch; margin-top: 0; max-width: 14rem; }
+  #onboarding[data-panel-background$="-icons"] .has-actions > :is(.review-note, .notice) { grid-column: 2 / -1; }
+}
+#onboarding .primary, #onboarding .secondary {
+  min-height: 40px; padding: 9px 20px; border-radius: 35px;
+  font-size: 13px; font-weight: 500; line-height: 1.6;
+}
+#onboarding .primary { border-color: var(--orion-blue); background: var(--orion-blue); color: #fff; }
+#onboarding .primary:hover { background: var(--orion-blue); border-color: var(--orion-blue); }
+#onboarding .secondary { border-color: var(--orion-line); background: var(--orion-subtle); color: var(--orion-link); }
+#onboarding .secondary:hover { background: #eaeff3; }
+/* One inset feedback treatment for Work review, Media review and Portfolio. */
+#onboarding .review-note {
+  margin-top: 16px; padding: 16px;
+  border: 1px solid var(--orion-line); border-radius: 6px;
+  background: var(--orion-surface);
+}
+#onboarding .review-note h4 { margin: 0 0 6px; color: var(--orion-navy); font-size: 14px; font-weight: 500; line-height: 1.5; }
+#onboarding .review-note p { margin: 0; max-width: none; font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--orion-secondary); }
+/* Portfolio task rows stay white, so their note surface stays neutral in
+   every option. Only notes inside blue banners switch to white. */
+#onboarding:is([data-stage="review"], [data-stage="media"]):is([data-panel-background="blue"], [data-panel-background="blue-icons"]) .action-card > .review-note { background: #fff; }
+#onboarding[data-stage="review"]:not([data-panel-background$="-icons"]) .action-card > .review-note { margin-top: 0; }
+@container onboarding (max-width: 25rem) {
+  #onboarding .review-note { padding: 12px; }
+  #onboarding:is([data-stage="review"], [data-stage="media"]) .action-card > .review-note { grid-column: 1 / -1; order: 1; }
+  #onboarding:is([data-stage="review"], [data-stage="media"]) .action-card:has(> .review-note) > .action-buttons { grid-column: 1 / -1; order: 2; }
+}
+#onboarding .notice { background: var(--orion-surface); color: var(--orion-secondary); border: 1px solid var(--orion-line); border-radius: 6px; font-size: 14px; font-weight: 400; line-height: 1.6; }
+#onboarding .notice.notice-inline { display: flex; align-items: flex-start; gap: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#onboarding .notice-inline > svg { flex: 0 0 16px; margin-top: 3px; }
+#onboarding .notice-inline > span { min-width: 0; }
+#onboarding[data-panel-background$="-icons"] .notice.notice-inline { display: block; position: relative; }
+#onboarding[data-panel-background$="-icons"] .notice-inline > svg { position: absolute; left: -24px; top: 3px; margin: 0; }
+#onboarding[data-panel-background$="-icons"] .notice-inline > span { display: block; }
+#onboarding[data-panel-background$="-icons"][data-stage="media"] .notice.notice-inline { display: none; }
+#onboarding.card.banner-only { padding: 0; background: transparent; }
+#onboarding.banner-only .action-card { padding: 30px; }
+#onboarding .mobile-steps-hide { display: none; }
+#onboarding .mobile-steps[open] .mobile-steps-show { display: none; }
+#onboarding .mobile-steps[open] .mobile-steps-hide { display: inline; }
+
+/* Replace the cramped horizontal track with its existing accessible list. */
+@container onboarding (max-width: 34rem) {
+  #onboarding .steps.desktop-steps { display: none; }
+  #onboarding .mobile-steps { border-color: var(--orion-line); border-radius: 6px; background: #fff; margin: 20px 0; }
+  #onboarding .mobile-steps summary { padding: 14px 16px; color: var(--orion-link); font-size: 14px; line-height: 1.6; }
+  #onboarding .mobile-step-list { padding: 0 16px 12px; }
+  #onboarding .mobile-step-row { grid-template-columns: 25.0759px minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; }
+  #onboarding .mobile-step-row .step-label { min-height: 0; max-width: none; padding: 0; }
+  #onboarding .mobile-step-row .mobile-state { color: var(--orion-secondary); }
+  #onboarding .mobile-step-list .current .mobile-step-row { color: var(--orion-blue); }
+  #onboarding.task-only > .mobile-steps { margin-bottom: 24px; }
+}
+@container onboarding (max-width: 25rem) {
+  #onboarding .task-row { padding: 16px; gap: 4px; }
+  #onboarding .task-body { flex-basis: 100%; }
+  #onboarding .task-controls { width: 100%; justify-content: flex-start; }
+  #onboarding .task-controls .quiet { min-height: 44px; }
+  #onboarding .section-heading { gap: 6px 10px; }
+  #onboarding .section-heading > span { flex-basis: 100%; }
+  #onboarding .action-card { padding: 20px; }
+  #onboarding .has-actions > .action-buttons { width: 100%; flex-basis: 100%; }
+  #onboarding .has-actions > .action-buttons > :is(button,a) { width: 100%; min-height: 44px; }
+}
+@container onboarding (max-width: 18rem) {
+  #onboarding .mobile-step-row { grid-template-columns: 25.0759px minmax(0, 1fr); }
+  #onboarding .mobile-step-row .mobile-state { grid-column: 2; }
+}
+@media(max-width: 767px) {
+  #onboarding.card { padding: 24px 20px; }
+  #onboarding.card.banner-only { padding: 0; }
+  #onboarding .tracker-heading h2 { font-size: 22px; }
+  #onboarding .section-heading h3 { font-size: 18px; }
+  #onboarding.banner-only .action-card { padding: 24px 20px; }
+}
+@media(max-width: 360px) {
+  #onboarding.card { padding: 20px 16px; }
+  #onboarding.card.banner-only { padding: 0; }
+}

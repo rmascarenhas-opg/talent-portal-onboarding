@@ -1,0 +1,57 @@
+/* Approved compact Paperwork card; all rules stay within this component. */
+#onboarding .simple-paperwork { margin-top:32px; }
+.simple-paperwork .simple-heading { display:flex; align-items:center; gap:8px 16px; margin-bottom:14px; }
+.simple-paperwork .simple-heading h3 { color:var(--orion-navy); font-size:18px; line-height:1.4; font-weight:500; }
+.simple-paperwork .simple-surface { background:#fff; border:1px solid var(--orion-line); border-radius:6px; overflow:hidden; }
+.simple-paperwork .simple-active { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:0 12px; padding:24px; background:#fff; }
+#onboarding:is([data-panel-background="blue"], [data-panel-background="blue-icons"]) .simple-paperwork .simple-active { background:var(--orion-info); }
+.simple-paperwork .simple-copy { min-width:0; grid-column:1; grid-row:1; }
+.simple-paperwork .simple-copy h4 { margin:0; color:var(--orion-navy); font-size:20px; line-height:1.3; font-weight:500; }
+.simple-paperwork .simple-copy > p { margin:4px 0 0; max-width:48ch; color:var(--orion-secondary); font-size:14px; line-height:1.6; }
+.simple-paperwork .simple-action { grid-column:1; margin-top:16px; justify-self:start; min-width:0; }
+#onboarding .simple-paperwork .simple-action > .primary { max-width:100%; min-height:40px; padding:9px 22px; border-radius:24px; font-size:13px; font-weight:500; line-height:1.5; }
+.simple-paperwork .simple-outcome .simple-copy > p { max-width:65ch; }
+#onboarding[data-panel-background$="-icons"] .simple-paperwork .simple-active { grid-template-columns:48px minmax(0,1fr); }
+#onboarding[data-panel-background$="-icons"] .simple-paperwork :is(.simple-copy, .simple-action) { grid-column:2; }
+.simple-paperwork .simple-overview { border-top:1px solid var(--orion-line); background:#fff; }
+.simple-paperwork .simple-overview > summary { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:56px; padding:12px 24px; cursor:pointer; list-style:none; color:var(--orion-link); font-size:14px; font-weight:500; }
+.simple-paperwork .simple-overview > summary::-webkit-details-marker { display:none; }
+.simple-paperwork .simple-overview > summary:focus-visible { outline-offset:-4px; }
+.simple-paperwork .simple-chevron-wrap { display:grid; place-items:center; width:28px; height:28px; flex:none; border-radius:50%; background:var(--orion-subtle); }
+.simple-paperwork .simple-chevron { width:8px; height:8px; flex:none; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(45deg) translate(-1px,-1px); }
+.simple-paperwork .simple-overview[open] .simple-chevron { transform:rotate(225deg) translateY(-2px); }
+.simple-paperwork .simple-overview[open] > summary { background:var(--orion-surface); border-bottom:1px solid var(--orion-line); }
+.simple-paperwork .overview-hide-label, .simple-paperwork .simple-overview[open] .overview-show-label { display:none; }
+.simple-paperwork .simple-overview[open] .overview-hide-label { display:inline; }
+.simple-paperwork .simple-overview-content { padding:6px 24px 0; }
+.simple-paperwork .overview-sequence { list-style:none; margin:0; padding:0; }
+.simple-paperwork .overview-sequence > li { display:grid; position:relative; grid-template-columns:22px minmax(0,1fr) auto; align-items:start; gap:3px 12px; padding:14px 0; font-size:14px; color:var(--orion-secondary); line-height:22px; }
+.simple-paperwork .overview-sequence > li:not(:last-child)::after { content:''; position:absolute; width:1px; left:10.5px; top:36px; bottom:-14px; background:#dce4ec; }
+.simple-paperwork .overview-sequence > li.done:not(:last-child)::after { background:var(--orion-blue); }
+.simple-paperwork .overview-marker { position:relative; z-index:1; grid-column:1; grid-row:1 / 3; display:grid; place-items:center; width:22px; height:22px; background:#fff; border:1px solid #c5cfdc; border-radius:50%; color:#6a7395; line-height:1; }
+.simple-paperwork .current .overview-marker, .simple-paperwork .waiting .overview-marker { color:var(--orion-blue); border-color:var(--orion-blue); }
+.simple-paperwork .done .overview-marker { color:#fff; border-color:var(--orion-blue); background:var(--orion-blue); }
+.simple-paperwork .locked .overview-marker { border-color:transparent; }
+.simple-paperwork .overview-dot { display:block; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.simple-paperwork .simple-task-title { grid-column:2; grid-row:1; min-width:0; }
+.simple-paperwork .simple-task-status { grid-column:3; grid-row:1; font-size:12px; font-weight:400; }
+.simple-paperwork .overview-sequence > .current { color:var(--orion-navy); font-weight:500; }
+.simple-paperwork :is(.current, .waiting) .simple-task-status { color:#375cae; font-weight:400; }
+.simple-paperwork .overview-footer { display:flex; align-items:center; justify-content:space-between; gap:4px 16px; flex-wrap:wrap; border-top:1px solid var(--orion-line); margin-top:4px; padding:4px 0; }
+.simple-paperwork .simple-order-note { color:#6a7395; font-size:12px; line-height:1.5; margin:0; }
+.simple-paperwork .overview-close { min-height:44px; margin-left:auto; padding:8px 0; background:transparent; color:var(--orion-link); font-size:12px; font-weight:500; }
+@container onboarding (min-width:38rem) {
+  .simple-paperwork .simple-active:has(.simple-action) { grid-template-columns:minmax(0,1fr) auto; }
+  .simple-paperwork .simple-active:has(.simple-action) .simple-copy { align-self:center; }
+  .simple-paperwork .simple-action { grid-column:2; grid-row:1; margin-top:0; align-self:center; justify-self:end; }
+  #onboarding[data-panel-background$="-icons"] .simple-paperwork .simple-active:has(.simple-action) { grid-template-columns:48px minmax(0,1fr) auto; }
+  #onboarding[data-panel-background$="-icons"] .simple-paperwork .simple-action { grid-column:3; }
+}
+@container onboarding (max-width:25rem) {
+  .simple-paperwork .simple-active { padding:20px; }
+  .simple-paperwork .simple-overview > summary { padding-inline:16px; }
+  .simple-paperwork .simple-overview-content { padding-inline:16px; }
+  .simple-paperwork .overview-sequence > li { grid-template-columns:22px minmax(0,1fr); gap:2px 12px; }
+  .simple-paperwork .simple-task-status { grid-column:2; grid-row:2; }
+  #onboarding .simple-paperwork .simple-action > .primary { min-height:44px; }
+}

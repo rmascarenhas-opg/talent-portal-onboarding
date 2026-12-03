@@ -1,0 +1,116 @@
+/*
+ * Existing Talent Portal foundation, translated into this local preview's markup.
+ * Source: gspv/talent-portal, uat, app/assets/stylesheets/style.css and style1.css.
+ * Both files are identical on main and uat (verified 2026-12-01).
+ * Source html uses 1rem = 10px. These values are px so the proposal's 16px root
+ * and its onboarding components retain their existing type scale.
+ * Reference copies: reference/returning-portal-style.css and foundation-*.html.erb.
+ */
+:root{--sidebar:255px;--portal-gutter:40px}
+.sidebar{display:block;width:var(--sidebar);top:var(--preview-top-offset,0px);bottom:0;background:#060721;z-index:15;overflow:hidden}
+.sidebar .brand{display:block;width:auto;height:76px;padding:20px 25px;overflow:hidden}
+.sidebar .brand svg{display:block;width:111px;height:36px;max-width:none}
+.sidebar nav{display:flex;flex-direction:column;gap:10px;margin:0;padding:20px 20px;max-height:calc(100dvh - var(--preview-top-offset,0px) - 150px);overflow:auto;scrollbar-width:thin;scrollbar-color:#060721 #060721}
+.sidebar .nav-item{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex:0 0 auto;width:100%;min-height:44px;padding:11.5px 10px;border-radius:30px;background:transparent;color:#fff;font-size:14px;font-weight:500;line-height:21px;text-align:left}
+.sidebar .nav-item.active{background:transparent;color:#fff}
+.sidebar .nav-item:hover{background:transparent;color:#3F70FA}
+.sidebar .nav-item span:not(.support-icon){display:inline}
+.sidebar .nav-item svg{width:17px;height:18px;fill:currentColor}
+.sidebar .nav-item[data-nav="home"] svg{height:16px}
+.sidebar-bottom{display:flex;align-items:center;gap:0;position:absolute;bottom:0;left:20px;right:20px;padding:20px 0;border-top:1px solid #293544}
+.sidebar-settings,.sidebar-logout{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:26px;padding:5px 15px;background:transparent;color:#fff;border-radius:0;font-size:15px;font-weight:500;line-height:22.5px}
+.sidebar-settings{border-right:1px solid #293544}
+.sidebar-logout{gap:10px;padding-left:30px}
+.sidebar-settings svg,.sidebar-logout svg{width:16px;height:16px;fill:currentColor}
+.sidebar-settings:hover,.sidebar-logout:hover{color:#3F70FA}
+.shell{margin-left:var(--sidebar);min-width:0}
+.portal-header{position:sticky;top:0;z-index:14;height:60px;min-height:60px;padding:12px var(--portal-gutter);display:flex;align-items:center;justify-content:flex-end;gap:0;background:#fff;border-bottom:1px solid #F3F7F9}
+.portal-header .header-bell{position:relative;display:flex;align-items:center;justify-content:center;width:35px;height:35px;flex:0 0 35px;margin:0 24px;padding:0;border-radius:50%;background:transparent;color:#293544}
+.portal-header .header-bell:hover{background:#EAEFF3}
+.portal-header .header-bell svg{width:13px;height:15px;fill:currentColor}
+.portal-header .chevron{display:block;width:8px;height:8px;flex:0 0 8px;border-top:2px solid #8E9BB7;border-right:2px solid #8E9BB7;transform:rotate(135deg);margin-top:-4px}
+.header-bell .chevron{position:absolute;right:0;top:12px;margin-top:0}
+.portal-account-menu{position:relative;border-left:1px solid #EAEFF3;padding-left:24px;font-size:14px}
+.portal-account-menu>.account{display:flex;align-items:center;gap:10px;position:relative;min-height:35px;padding:0 19px 0 0;list-style:none;color:#293544;font-size:14px;font-weight:600;line-height:21px;cursor:pointer}
+.portal-account-menu>.account::-webkit-details-marker,.mobile-navigation>summary::-webkit-details-marker{display:none}
+.portal-account-menu>.account .account-name{display:inline}
+.portal-account-menu>.account>.chevron{position:absolute;right:0;top:12px;margin-top:0}
+.portal-header .avatar{display:grid;place-items:center;flex:0 0 auto;width:35px;height:35px;padding:0;border-radius:50%;background:#F8FAFB;color:#293544;font-size:14px;font-weight:600;line-height:21px}
+.portal-header img.avatar{width:24px;height:24px;object-fit:cover}
+.account-dropdown{position:absolute;right:0;top:46px;z-index:18;min-width:170px;max-width:calc(100vw - 40px);padding:0;background:#fff;border:1px solid #F3F7F9;border-radius:8px;box-shadow:0 18px 32px rgba(208,210,218,.25);overflow:hidden}
+.account-dropdown>button,.account-dropdown>a{display:block;width:100%;padding:10px 16px;border-radius:0;background:transparent;color:#465972;text-align:left;text-decoration:none;font-size:14px;font-weight:400;line-height:21px}
+.account-dropdown>button:hover,.account-dropdown>a:hover{background:#F8FAFB;color:#293544}
+.account-dropdown>button:focus-visible,.account-dropdown>a:focus-visible{outline-offset:-3px}
+.account-dropdown>button+button,.account-dropdown>a+a{border-top:1px solid #F3F7F9}
+.mobile-navigation{display:none}
+.page,.embedded .page{width:100%;max-width:1280px;padding:35px var(--portal-gutter);margin:0 auto}
+.welcome-row{display:flex;margin:0 0 20px}
+.welcome-row h1{font-size:32px;font-weight:500;line-height:1.2;color:#000}
+.welcome-row p{display:none}
+/* Bootstrap source has -14px row margins and 14px column padding.
+ * The visual 8/4 column widths therefore include the extra 28px row width. */
+.portal-grid{display:grid;grid-template-columns:minmax(0,calc((100% + 28px)*2/3 - 28px)) minmax(0,1fr);gap:28px;align-items:start}
+.main-column{min-width:0}
+.right-column{display:block;min-width:0}
+/* Intentional accepted adjustment: profile top aligns with the onboarding card. */
+.uat-profile{margin:0;padding:41px 40px 42px;background:#F8FAFB;border:0;border-radius:0;text-align:center}
+.uat-profile h2{margin:0;color:#000;font-size:24px;font-weight:500;line-height:1.2}
+.uat-donut{width:160px;height:160px;margin:25px auto 0}
+.uat-donut svg{width:160px;height:160px}
+.uat-donut small{font-size:11px;color:#293544}
+.uat-profile .uat-portal-button{margin-top:15px;max-width:100%;font-size:13px;font-weight:500;line-height:1.6;padding:8.61px 20px;border-radius:20px}
+.shell>footer,.page>footer{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:75px;margin:0;padding:15px var(--portal-gutter);border:0;background:#F8FAFB;color:#8298AB;font-size:14px;line-height:21px}
+.page>footer{margin:35px calc(-1 * var(--portal-gutter)) -35px}
+.footer-socials{display:flex;align-items:center;gap:20px}
+.footer-socials a{display:block;color:#465972;fill:#8D9BAF}
+.footer-socials svg{width:20px;height:20px;fill:inherit}
+
+@media(max-width:1199px){
+  .portal-grid{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .uat-profile{margin-top:0;padding:25px 16px}
+}
+@media(max-width:1024px){
+  :root{--sidebar:72px;--portal-gutter:20px}
+  .page,.embedded .page{max-width:1240px}
+  .sidebar .brand{width:50px;padding:20px 22px}
+  .sidebar nav{padding:20px 7px 20px 14px;max-height:calc(100dvh - var(--preview-top-offset,0px) - 169px)}
+  .sidebar .nav-item{width:44px;height:44px;min-height:44px;justify-content:center;gap:0;padding:11.5px 10px}
+  .sidebar .nav-item span:not(.support-icon),.sidebar-logout span{display:none}
+  .sidebar-bottom{flex-direction:column;border-top:0;padding:0 0 10px;left:14px;right:14px}
+  .sidebar-settings{border-right:0;padding:10px 15px 15px}
+  .sidebar-logout{border-top:1px solid #293544;padding:15px 14px 5px}
+}
+@media(max-width:991px){
+  .welcome-row{display:none}
+  main:has(#returning-dashboard:not([hidden]))>.welcome-row{display:flex}
+  main:has(#returning-dashboard:not([hidden]))>.welcome-row h1{font-size:16px;color:#465972}
+}
+@media(max-width:767px){
+  :root{--sidebar:0px}
+  .sidebar{display:none}
+  .shell{margin-left:0}
+  .portal-header{height:69px;min-height:69px;padding:12px 20px;justify-content:space-between}
+  .portal-header .header-bell{display:none}
+  .portal-account-menu{border:0;padding:0}
+  .portal-account-menu>.account{min-height:45px;padding:0;gap:0}
+  .portal-account-menu>.account .account-name,.portal-account-menu>.account>.chevron{display:none}
+  .portal-header img.avatar{width:45px;height:45px}
+  .account-dropdown{left:0;right:auto;top:51px;min-width:200px}
+  .mobile-navigation{display:block}
+  .mobile-menu-toggle{display:grid;place-items:center;width:45px;height:45px;padding:0;background:#fff;color:#060721;border-radius:14px;box-shadow:0 5px 30px rgba(178,178,178,.16);list-style:none;cursor:pointer}
+  .mobile-menu-toggle svg{width:28px;height:27px}
+  .mobile-portal-menu{position:fixed;left:20px;right:20px;top:12px;z-index:22;max-height:calc(100dvh - 24px);overflow:auto;padding:50px 17px 19px;background:#fff;color:#060721;border-radius:14px;box-shadow:0 5px 30px rgba(178,178,178,.16)}
+  .mobile-portal-menu>button:not(.mobile-menu-close){display:flex;width:100%;min-height:42px;align-items:center;justify-content:flex-start;gap:10px;padding:9px 16px;background:transparent;color:#060721;border-radius:35px;font-size:16px;font-weight:500;line-height:24px;text-align:left}
+  .mobile-portal-menu>button:not(.mobile-menu-close)+button{margin-top:10px}
+  .mobile-portal-menu>button:not(.mobile-menu-close) span{display:inline}
+  .mobile-portal-menu>button:not(.mobile-menu-close) svg{width:17px;height:18px;fill:currentColor}
+  .mobile-portal-menu>button[data-nav="home"] svg{height:16px}
+  .mobile-portal-menu>button:not(.mobile-menu-close):hover{background:#F3F7F9;color:#3F70FA}
+  .mobile-menu-close{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:30px;height:30px;padding:0;background:transparent;color:#060721;border-radius:50%;font-size:24px;line-height:1}
+  .mobile-menu-close svg{width:17px;height:17px}
+  .page,.embedded .page{padding:21px 20px 35px}
+}
+@media(max-width:576px){
+  .shell>footer,.page>footer{flex-direction:column;justify-content:center;gap:10px;min-height:84px}
+  .footer-socials{order:-1}
+}

@@ -1,0 +1,15 @@
+{
+  "name": "talent-portal-onboarding",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Final Talent Portal onboarding UI and developer handoff",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm run check && npm test"
+  }
+}
