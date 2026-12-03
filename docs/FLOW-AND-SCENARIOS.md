@@ -172,11 +172,11 @@ The four outcome states also change the first paragraph to “Thank you for your
 
 ## Preview preferences and navigation
 
-- Bottom controls select role, application stage, scenario and panel background. Hide controls leaves a Show preview controls button.
-- Panel values are `white`, `blue`, `white-icons`, `blue-icons`; the default is `blue-icons` (Light blue + icons). Task overview rows stay white.
-- Banner tags are hidden for blue and illustrated options. Interview Action required / Booked and Media Action required tags are additionally hidden. The unavailable-upload view hides its status tag in every option.
+- Bottom controls select role, application stage and scenario. Hide controls leaves a Show preview controls button.
+- Panels are fixed to `blue-icons` (Light blue + icons). The background selector is removed, and previous background preferences are cleared on startup. Task overview rows stay white.
+- Banner status tags are hidden in the fixed design, including Interview Action required / Booked, Media Action required and unavailable-upload tags. Task-row statuses remain part of Paperwork and Profile.
 - Sidebar Paperwork/Portfolio buttons may show a stage overview without changing the application's current stage. `selectedStage` is display-only. Home returns to the current stage. A role without the requested stage receives a preview explanation.
-- Reset creates the initial Lead Photographer / Paperwork / `all_pending` fixture and closes both task overviews. Panel and control-visibility preferences are separate and are retained.
+- Reset creates the initial Lead Photographer / Paperwork / `all_pending` fixture and closes both task overviews. The control-visibility preference is separate and is retained; the panel design remains Light blue + icons.
 - Disclosure openness is held in memory during the page session, not saved in localStorage.
 
 See [Integration](INTEGRATION.md) for storage keys, server-state boundaries and CTA behavior.

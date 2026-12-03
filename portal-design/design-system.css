@@ -34,7 +34,7 @@
 .preview-controls-heading > span { font-size: 12px; color: var(--orion-secondary); }
 .preview-controls-heading > button { margin-left: auto; }
 .preview-tools .quiet { min-height: 36px; padding: 6px 8px; font-size: 12px; line-height: 20px; color: var(--orion-link); white-space: normal; }
-.preview-controls-panel .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.2fr) auto; align-items: end; gap: 10px 12px; }
+.preview-controls-panel .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: end; gap: 10px 12px; }
 .preview-controls-panel .controls > label, .preview-controls-panel .completion-timing label { min-width: 0; font-size: 12px; font-weight: 500; color: var(--orion-secondary); }
 .preview-controls-panel select, .preview-controls-panel input { width: 100%; min-height: 36px; margin-top: 4px; padding: 6px 10px; border: 1px solid #dfe6ec; border-radius: 6px; color: var(--orion-text); background-color: #fff; font-size: 13px; line-height: 20px; }
 .preview-controls-panel select { padding-right: 34px; }

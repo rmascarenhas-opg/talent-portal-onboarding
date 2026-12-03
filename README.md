@@ -1,6 +1,6 @@
 # Talent Portal onboarding — final developer handoff
 
-Runnable source for the final reviewed Talent Portal onboarding design, including the selected accessibility color corrections. Snapshot: **3 December 2026, published preview version 13**.
+Runnable source for the final reviewed Talent Portal onboarding design, including the selected accessibility color corrections. Snapshot: **3 December 2026, published preview version 14**.
 
 - [View the stakeholder preview](https://orion-talent-onboarding-preview.orion-photo-3492.chatgpt.site/)
 - [Original Jira ticket: TP-2052](https://orionphotogroup.atlassian.net/browse/TP-2052)
@@ -38,11 +38,11 @@ Stop the server with Ctrl+C. The server listens only on your own computer's loop
 
 ## Explore the design
 
-Scroll to the **Preview controls** below the footer. Choose an applicant role, application stage, scenario and panel background. The default is **Light blue + icons**. Hide controls for an unobstructed preview, then use **Show preview controls** to bring them back.
+Scroll to the **Preview controls** below the footer. Choose an applicant role, application stage and scenario. The design is fixed to **Light blue + icons**; there is no panel-background selector. Hide controls for an unobstructed preview, then use **Show preview controls** to bring them back.
 
 Applied starts completed. The top stepper is informational; change scenarios using the preview panel. Paperwork and Profile have expandable task details. In Complete, **Days since completion** demonstrates the transition from the completion view through day 7 to the returning-user dashboard from day 8.
 
-The example is saved in browser localStorage. **Reset example** resets sample state; panel-background and control-visibility preferences are separate. This storage is not a production data source. Some documented links open real provider/portal pages in a new tab. Missing destinations remain intentionally unwired and never simulate successful completion.
+The example is saved in browser localStorage. **Reset example** resets sample state; the control-visibility preference is separate. Previous panel-background preferences are cleared on startup and cannot override the fixed design. This storage is not a production data source. Some documented links open real provider/portal pages in a new tab. Missing destinations remain intentionally unwired and never simulate successful completion.
 
 ## Start here for implementation
 

@@ -134,9 +134,8 @@ Shell interactions are separate: Profile navigation, Resource Center and Learn M
 | --- | --- |
 | `orion-onboarding-design-system-v1` | JSON `{version: 1, state}` for the sample application |
 | `orion-design-system-preview-controls-v1` | `hidden` or `visible` |
-| `orion-design-system-panel-background-v1` | `white`, `blue`, `white-icons`, `blue-icons` |
 
-The old onboarding-dark and welcome-dark preference keys are removed on startup. The welcome card is light only. The default panel is Light blue + icons.
+The old onboarding-dark, welcome-dark and `orion-design-system-panel-background-v1` preference keys are removed on startup. The welcome card is light only. Onboarding panels are fixed to Light blue + icons (`data-panel-background="blue-icons"`); there is no background selector or saved background preference.
 
 Production integration should replace fixture loading/local sample persistence with an authenticated data source and remove or restrict the role/stage/scenario/reset/completion-day controls. Keep only user-facing preferences explicitly intended for production. Never persist real tax, banking or identity-form contents in this sample storage.
 

@@ -8,7 +8,7 @@ This document describes the final onboarding preview, including the selected con
 - Stepper reference: Talent Portal node `103:1442`, with disabled styling from adjacent `103:1154`. Completed circles, numbered current/upcoming circles and equal horizontal spacing are retained. Steps display progress and are not links or buttons.
 - Welcome reference: node `5724:94413`. Light welcome card only; the dark welcome and dark onboarding options were removed. Illustration sits above the left-aligned title. Copy changes for Complete and the four terminal outcomes.
 - Tag reference: component-library node `16:436`, tag `57:4739`. Shape and typography remain; final text color is intentionally darker than the original reference.
-- Panel choices remain `white`, `blue`, `white-icons`, `blue-icons`. **Light blue + icons is the default** unless a saved browser preference overrides it.
+- **Light blue + icons is the fixed panel design** (`blue-icons`). The Panel background selector is removed, and previous saved background preferences are cleared on startup.
 - The light-blue tint applies to active/banner areas, not the white Paperwork/Profile overview rows. Illustrations support the adjacent copy.
 - Paperwork and Profile use a compact current-task card and a native expandable overview with vertical dots/checkmarks. No second horizontal stepper was added. Their section begins 32px below the preceding area.
 - Helpful Resources sits below both onboarding and welcome columns. The old profile-percentage card, Recent Activity, extra help card and comparison toolbar are absent.
@@ -67,7 +67,7 @@ The final text-action correction covers Profile actions and their hover state, P
 
 Container widths refer to the card's available space, not the viewport. The page has a 1280px maximum width; the 72px-sidebar breakpoint uses a 1240px maximum.
 
-At desktop widths, welcome-card minimum heights use the Work review baseline: White 372px, Light blue 334px, and either illustrated option 332px. These are minimum heights, so text can grow without clipping. Stacked layouts use content height. Helpful Resources has a 24px top gap below the combined card row.
+At desktop widths, the welcome card uses a 332px minimum height from the Light blue + icons Work review baseline. Text can grow without clipping. Stacked layouts use content height. Helpful Resources has a 24px top gap below the combined card row.
 
 ## Accessibility changes completed
 
@@ -82,7 +82,7 @@ Normal-sized text must reach 4.5:1. Meaningful graphics and required UI indicato
 
 The white check on a blue completed circle is 4.28:1 and passes the 3:1 graphic requirement. This does **not** make white normal-sized button text on that same blue pass its higher 4.5:1 text requirement.
 
-The final correction was checked in 396 combinations: 33 Lead Photographer scenarios × four backgrounds × 1440/768/320px. No contrast violations remained in the targeted changed elements. Profile-action hover, shown preview controls, the resource-dialog secondary action and returning-dashboard secondary action were also checked.
+Before the panel design was fixed to Light blue + icons, the contrast correction was checked in 396 combinations: 33 Lead Photographer scenarios × four backgrounds × 1440/768/320px. No contrast violations remained in the targeted changed elements. Profile-action hover, shown preview controls, the resource-dialog secondary action and returning-dashboard secondary action were also checked. These are historical results, not a new accessibility audit of the selector removal.
 
 ## Known remaining issues
 

@@ -22,7 +22,8 @@ const labelOf=key=>key==='applied'?'Applied':key==='portfolio'?'Profile':stageLa
 const visibleTrack=role=>['applied',...getTrack(role)];
 const key='orion-onboarding-design-system-v1';
 const previewControlsKey='orion-design-system-preview-controls-v1';
-const panelBackgroundKey='orion-design-system-panel-background-v1';
+// Light blue + icons is fixed; discard preferences from the earlier design review.
+try{localStorage.removeItem('orion-design-system-panel-background-v1');}catch{}
 try{localStorage.removeItem('orion-design-system-onboarding-style-v1');}catch{}
 // The light welcome card is confirmed, including for visitors who saved Dark.
 try{localStorage.removeItem('orion-design-system-welcome-style-v1');}catch{}
@@ -55,15 +56,6 @@ function setPreviewControlsHidden(hidden,{moveFocus=false,save=true}={}){
 let previewControlsHidden=false;
 try{previewControlsHidden=localStorage.getItem(previewControlsKey)==='hidden';}catch{}
 setPreviewControlsHidden(previewControlsHidden,{save:false});
-function setPanelBackground(value,{save=true}={}){
-  const background=['white','blue','white-icons','blue-icons'].includes(value)?value:'blue-icons';
-  $('onboarding').dataset.panelBackground=background;
-  $('panel-background').value=background;
-  if(save){try{localStorage.setItem(panelBackgroundKey,background);}catch{}}
-}
-let panelBackground='blue-icons';
-try{panelBackground=localStorage.getItem(panelBackgroundKey)||'blue-icons';}catch{}
-setPanelBackground(panelBackground,{save:false});
 function persist(){try{localStorage.setItem(key,JSON.stringify({version:1,state}));}catch{}}
 function actionButton(action,cls='primary'){
   if(!action)return '';
@@ -208,7 +200,6 @@ $('completed-days').addEventListener('change',()=>{const days=Number($('complete
 $('reset').addEventListener('click',()=>{paperworkOverviewOpen=portfolioOverviewOpen=false;state=createState();selectedStage=state.stage;render();toast('Returned to the Paperwork example.');});
 $('hide-preview-controls').addEventListener('click',()=>setPreviewControlsHidden(true,{moveFocus:true}));
 $('show-preview-controls').addEventListener('click',()=>setPreviewControlsHidden(false,{moveFocus:true}));
-$('panel-background').addEventListener('change',()=>{setPanelBackground($('panel-background').value);announce(`${$('panel-background').selectedOptions[0].textContent} onboarding panels shown.`);});
 document.addEventListener('click',event=>{
   if(event.target.closest('[data-close-overview]')){const overview=$('onboarding').querySelector('.simple-overview');if(overview){paperworkOverviewOpen=false;overview.open=false;overview.querySelector('summary').focus();}return;}
   document.querySelectorAll('.mobile-navigation[open],.portal-account-menu[open]').forEach(menu=>{const fromMenu=menu.contains(event.target);if(!fromMenu||event.target.closest('[data-action],[data-nav],[data-close-menu]')){menu.open=false;if(fromMenu)menu.querySelector('summary').focus({preventScroll:true});}});
