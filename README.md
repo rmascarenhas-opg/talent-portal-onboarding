@@ -84,4 +84,4 @@ Use authenticated server-side role/status data; map approved task and review sta
 
 The prototype is **not fully WCAG 2.2 AA conformant**. The requested text CTA, welcome, upcoming-label and tag color fixes are included. The accessibility guide lists the remaining issues and the two colors intentionally left unchanged. Complete production keyboard, screen-reader, zoom and real-form testing before sign-off.
 
-This repository is private under the owner's personal GitHub account. Developers need repository access to clone it; sending the URL alone does not grant access. No company repository is modified by this handoff.
+This repository is public under the owner's personal GitHub account. Anyone can view the code and developer instructions or clone it without an invitation. Public access does not grant permission to push changes or an open-source license to the included assets; see NOTICE.md. No company repository is modified by this handoff.
